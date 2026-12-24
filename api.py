@@ -6,6 +6,13 @@ import io
 
 app = Flask(__name__)
 
+@app.after_request
+def agregar_cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    return response
+
 @app.route("/", methods=["GET"])
 def inicio():
     return jsonify({
@@ -14,8 +21,11 @@ def inicio():
         "version": "1.0"
     })
 
-@app.route("/analizar", methods=["POST"])
+@app.route("/analizar", methods=["POST", "OPTIONS"])
 def analizar():
+    if request.method == "OPTIONS":
+        return "", 204
+
     if "ipa" not in request.files:
         return jsonify({"error": "No se recibió ningún IPA"}), 400
 
@@ -32,7 +42,9 @@ def analizar():
             ]
 
             if not apps:
-                return jsonify({"error": "No se encontró Info.plist"}), 400
+                return jsonify({
+                    "error": "No se encontró Info.plist"
+                }), 400
 
             with ipa.open(apps[0]) as plist:
                 info = plistlib.load(plist)
@@ -40,15 +52,23 @@ def analizar():
         return jsonify({
             "estado": "ANÁLISIS COMPLETADO",
             "archivo": archivo.filename,
-            "nombre": info.get("CFBundleDisplayName", info.get("CFBundleName", "Desconocido")),
-            "version": info.get("CFBundleShortVersionString", "Desconocida"),
-            "bundle_id": info.get("CFBundleIdentifier", "Desconocido")
+            "nombre": info.get(
+                "CFBundleDisplayName",
+                info.get("CFBundleName", "Desconocido")
+            ),
+            "version": info.get(
+                "CFBundleShortVersionString", "Desconocida"
+            ),
+            "bundle_id": info.get(
+                "CFBundleIdentifier", "Desconocido"
+            )
         })
 
     except zipfile.BadZipFile:
-        return jsonify({"error": "El archivo IPA no es un ZIP válido"}), 400
+        return jsonify({
+            "error": "El archivo IPA no es un ZIP válido"
+        }), 400
 
     except Exception as error:
         return jsonify({"error": str(error)}), 500
-
 

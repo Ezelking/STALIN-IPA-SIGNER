@@ -32,5 +32,5 @@ jobs:
       - name: Ejecutar validador
         run: |
           chmod +x validar_ipa.sp
-          bash validar_ipa.py
+          bash validar_ipa.sh
 

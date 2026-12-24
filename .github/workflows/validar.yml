@@ -14,4 +14,4 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Comprobar sintaxis del validador
-        run: bash -n scripts/validar_ipa.sh
+        run: bash -n validar_ipa.sh

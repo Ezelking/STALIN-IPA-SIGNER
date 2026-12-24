@@ -47,6 +47,8 @@ def analizar():
 
     except zipfile.BadZipFile:
         return jsonify({"error": "El archivo IPA no es un ZIP válido"}), 400
+
     except Exception as error:
         return jsonify({"error": str(error)}), 500
+
 

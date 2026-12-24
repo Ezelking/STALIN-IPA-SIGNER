@@ -1,17 +1,35 @@
 
-name: Validar STALIN IPA SIGNER
+name: Validar STALIN IPA STUDIO
 
 on:
   push:
-    branches: [main]
+    paths:
+      - 'uploads/**'
+      - 'validar_ipa.py'
+      - '.github/workflows/validar.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   validar:
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Comprobar sintaxis del validador
-        run: bash -n validar_ipa.sh
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Buscar archivos IPA
+        run: |
+          find uploads -type f -name "*.ipa" -print
+
+      - name: Ejecutar validador
+        run: |
+          python validar_ipa.py
+

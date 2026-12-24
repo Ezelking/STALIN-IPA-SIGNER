@@ -5,7 +5,7 @@ on:
   push:
     paths:
       - 'uploads/**'
-      - 'validar_ipa.py'
+      - 'validar_ipa.sh'
       - '.github/workflows/validar.yml'
   workflow_dispatch:
 
@@ -31,5 +31,6 @@ jobs:
 
       - name: Ejecutar validador
         run: |
-          python validar_ipa.py
+          chmod +x validar_ipa.sp
+          bash validar_ipa.py
 

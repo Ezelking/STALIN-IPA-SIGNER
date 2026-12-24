@@ -1,57 +1,76 @@
 
-#!/bin/bash
-set -euo pipefail
+import os
+import sys
+import zipfile
 
-echo "================================"
-echo "       STALIN IPA SIGNER"
-echo "================================"
+CARPETA = "uploads"
 
-IPA="${1:-}"
+def validar_ipa(ruta):
+    print(f"\nAnalizando: {ruta}")
 
-if [[ -z "$IPA" ]]; then
-  echo "ERROR: No se indicó ningún archivo IPA."
-  exit 1
-fi
+    if not zipfile.is_zipfile(ruta):
+        print("ERROR: El archivo no es un IPA válido.")
+        return False
 
-if [[ ! -f "$IPA" ]]; then
-  echo "ERROR: El archivo no existe."
-  exit 1
-fi
+    try:
+        with zipfile.ZipFile(ruta, "r") as ipa:
+            archivos = ipa.namelist()
 
-if [[ "$IPA" != *.ipa ]]; then
-  echo "ERROR: El archivo debe terminar en .ipa."
-  exit 1
-fi
+            tiene_payload = any(
+                nombre.startswith("Payload/") and ".app/" in nombre
+                for nombre in archivos
+            )
 
-TEMP_DIR="$(mktemp -d)"
-trap 'rm -rf "$TEMP_DIR"' EXIT
+            if not tiene_payload:
+                print("ERROR: No se encontró una aplicación dentro del IPA.")
+                return False
 
-if ! unzip -t "$IPA" >/dev/null 2>&1; then
-  echo "ERROR: El IPA no es válido."
-  exit 1
-fi
+            tiene_info = any(
+                nombre.startswith("Payload/")
+                and nombre.endswith(".app/Info.plist")
+                for nombre in archivos
+            )
 
-unzip -q "$IPA" -d "$TEMP_DIR"
+            if not tiene_info:
+                print("ERROR: Falta Info.plist.")
+                return False
 
-APP="$(find "$TEMP_DIR/Payload" -maxdepth 1 -type d -name "*.app" -print -quit 2>/dev/null || true)"
+            print("VALIDACION CORRECTA")
+            print("La estructura principal del IPA está presente.")
+            return True
 
-if [[ -z "$APP" ]]; then
-  echo "ERROR: No se encontró la aplicación."
-  exit 1
-fi
+    except zipfile.BadZipFile:
+        print("ERROR: El archivo ZIP está dañado.")
+        return False
 
-if [[ ! -f "$APP/Info.plist" ]]; then
-  echo "ERROR: Falta Info.plist."
-  exit 1
-fi
+def main():
+    os.makedirs(CARPETA, exist_ok=True)
 
-BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" "$APP/Info.plist" 2>/dev/null || true)
+    archivos = [
+        os.path.join(CARPETA, nombre)
+        for nombre in os.listdir(CARPETA)
+        if nombre.lower().endswith(".ipa")
+        and os.path.isfile(os.path.join(CARPETA, nombre))
+    ]
 
-if [[ -z "$BUNDLE_ID" ]]; then
-  echo "ERROR: No se encontró el Bundle ID."
-  exit 1
-fi
+    if not archivos:
+        print("STALIN IPA STUDIO")
+        print("ESPERANDO ARCHIVO IPA")
+        print("Sube un archivo .ipa a la carpeta uploads.")
+        return 0
 
-echo "VALIDACIÓN CORRECTA"
-echo "Bundle ID: $BUNDLE_ID"
-echo "El IPA está listo para la siguiente etapa."
+    errores = 0
+
+    for archivo in archivos:
+        if not validar_ipa(archivo):
+            errores += 1
+
+    if errores:
+        print(f"\nVALIDACION FALLIDA: {errores} archivo(s).")
+        return 1
+
+    print("\nTODOS LOS ARCHIVOS IPA SON VALIDOS.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

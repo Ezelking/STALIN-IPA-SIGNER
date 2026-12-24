@@ -1,8 +1,4 @@
 
-import os
-import sys
-import zipfile
-
 CARPETA = "uploads"
 
 def validar_ipa(ruta):

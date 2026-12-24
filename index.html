@@ -1,0 +1,610 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020805">
+<title>STALIN IPA STUDIO</title>
+
+<style>
+:root {
+  --green:#00ff70;
+  --green2:#00bd55;
+  --black:#020604;
+  --silver:#aebdb4;
+  --gold:#ffc83d;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:white;
+  background:#020604;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.86)),
+    url("fondo-itachi.png") center center / cover no-repeat;
+}
+
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse,transparent 15%,rgba(0,0,0,.55) 100%);
+}
+
+header {
+  text-align:center;
+  padding:22px 10px 17px;
+  background:linear-gradient(180deg,rgba(0,0,0,.96),rgba(0,12,5,.82));
+  border-bottom:1px solid #087c3a;
+}
+
+.crown {
+  color:#ffd34e;
+  font-size:29px;
+  text-shadow:0 0 12px #ffbf00;
+}
+
+.logo {
+  font-size:clamp(30px,8vw,48px);
+  font-weight:1000;
+  font-style:italic;
+  letter-spacing:3px;
+  color:#f4fff7;
+  text-shadow:0 0 5px white,0 0 17px var(--green);
+}
+
+.logo span {
+  color:var(--green);
+}
+
+.subtitle {
+  margin-top:5px;
+  color:#b8eac8;
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+
+/* BOTONES PREMIUM NUMERO 4 */
+
+nav {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:17px 13px;
+  overflow-x:auto;
+  background:rgba(0,5,3,.96);
+  border-bottom:1px solid #168b4a;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+
+nav::-webkit-scrollbar {
+  display:none;
+}
+
+nav button {
+  position:relative;
+  flex:0 0 145px;
+  min-height:68px;
+  padding:12px 9px;
+  overflow:hidden;
+  color:#f0fff4;
+  font-size:13px;
+  font-weight:900;
+  letter-spacing:.4px;
+  line-height:1.3;
+  border:2px solid transparent;
+  border-radius:12px;
+  background:
+    linear-gradient(145deg,#53645a,#18231c 35%,#030704 78%,#435249) padding-box,
+    linear-gradient(145deg,#f0fff5,#63756a,#00ff70,#81958a) border-box;
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.38),
+    inset 0 -5px 8px rgba(0,0,0,.9),
+    0 4px 0 #101a14,
+    0 0 10px rgba(0,255,112,.2);
+  text-shadow:0 2px 3px #000;
+  white-space:normal;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+
+nav button::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:10%;
+  width:80%;
+  height:1px;
+  background:rgba(255,255,255,.8);
+  box-shadow:0 0 7px white;
+}
+
+nav button:active {
+  transform:translateY(3px);
+}
+
+nav button.active {
+  color:white;
+  border:2px solid transparent;
+  background:
+    linear-gradient(145deg,#286b43,#092113 45%,#020805) padding-box,
+    linear-gradient(145deg,#ffffff,#00ff70,#a5ffc2,#00a94c) border-box;
+  box-shadow:
+    inset 0 2px 5px rgba(255,255,255,.35),
+    inset 0 -5px 8px rgba(0,0,0,.8),
+    0 0 9px #00ff70,
+    0 0 22px rgba(0,255,112,.65),
+    0 4px 0 #07532a;
+  transform:translateY(-2px);
+}
+
+main {
+  width:100%;
+  max-width:1200px;
+  margin:auto;
+  padding:15px;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+  animation:entrada .3s ease;
+}
+
+@keyframes entrada {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.panel {
+  padding:19px;
+  margin-bottom:15px;
+  border:1px solid rgba(0,255,112,.7);
+  border-radius:17px;
+  background:rgba(0,10,5,.88);
+  box-shadow:0 0 18px rgba(0,255,112,.13);
+  backdrop-filter:blur(9px);
+}
+
+.hero {
+  text-align:center;
+  padding:28px 15px;
+  border:2px solid #00e96a;
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(0,48,20,.83),rgba(0,0,0,.91));
+  box-shadow:0 0 22px rgba(0,255,112,.23);
+}
+
+.hero h1 {
+  color:#a8ffbd;
+  font-size:clamp(23px,6vw,34px);
+  text-shadow:0 0 12px #00ff70;
+}
+
+.hero p {
+  color:#d7e9dd;
+  line-height:1.6;
+}
+
+.crown-big {
+  color:#ffd34e;
+  font-size:42px;
+  text-shadow:0 0 15px #ffbf00;
+}
+
+.status {
+  display:inline-block;
+  margin-top:10px;
+  padding:9px 17px;
+  color:#00ff70;
+  border:1px solid #00ff70;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+h2 {
+  margin-top:0;
+  color:#00ff70;
+}
+
+h3 {
+  color:#c9ffda;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.stat {
+  padding:16px;
+  border:1px solid #287847;
+  border-radius:13px;
+  background:rgba(0,20,10,.92);
+  font-size:13px;
+}
+
+.stat strong {
+  display:block;
+  margin-top:9px;
+  color:#00ff70;
+  overflow-wrap:anywhere;
+}
+
+.info {
+  color:#b8cfbf;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.action {
+  width:100%;
+  margin-top:12px;
+  padding:15px;
+  border:2px solid #00ff70;
+  border-radius:11px;
+  color:white;
+  background:linear-gradient(145deg,#185b34,#03150a);
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:inset 0 2px 3px #ffffff33,0 0 10px #00ff7033;
+}
+
+.action:active {
+  transform:scale(.98);
+}
+
+.gold {
+  color:#ffd34e;
+  border-color:#ffc83d;
+  background:linear-gradient(145deg,#604500,#100b00);
+}
+
+input[type=file] {
+  display:block;
+  width:100%;
+  margin:14px 0;
+  padding:12px;
+  color:white;
+  background:#07140c;
+  border:1px dashed #00ff70;
+  border-radius:10px;
+}
+
+.result {
+  margin-top:13px;
+  padding:14px;
+  border:1px solid #176c37;
+  border-radius:10px;
+  background:rgba(0,25,11,.94);
+  font-size:13px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.item {
+  padding:12px 3px;
+  border-bottom:1px solid #245037;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  padding:23px 10px;
+  text-align:center;
+  color:#b5d5c0;
+  font-size:12px;
+  background:rgba(0,0,0,.75);
+  border-top:1px solid #087c3a;
+}
+
+@media(min-width:750px) {
+  .hero {
+    padding:45px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="crown">♛</div>
+  <div class="logo">STALIN <span>IPA STUDIO</span></div>
+  <div class="subtitle">PREMIUM IPA MANAGEMENT SYSTEM</div>
+</header>
+
+<nav id="menu">
+  <button class="active" onclick="mostrar('inicio',this)">⌂ INICIO</button>
+  <button onclick="mostrar('importar',this)">✚ IMPORTAR IPA</button>
+  <button onclick="mostrar('analizador',this)">⌕ ANALIZADOR</button>
+  <button onclick="mostrar('certificados',this)">◆ CERTIFICADOS</button>
+  <button onclick="mostrar('signer',this)">✎ IPA SIGNER</button>
+  <button onclick="mostrar('historial',this)">◷ HISTORIAL</button>
+  <button onclick="mostrar('admin',this)">⚙ ADMINISTRACIÓN</button>
+</nav>
+
+<main>
+
+<section class="page active" id="inicio">
+  <div class="hero">
+    <div class="crown-big">♛</div>
+    <h1>BIENVENIDO A STALIN IPA STUDIO</h1>
+    <p>Tu centro de análisis y gestión de aplicaciones IPA.</p>
+    <div class="status">● SISTEMA ACTIVO</div>
+  </div>
+
+  <div class="grid">
+    <div class="stat">
+      INFORMACIÓN DEL SISTEMA
+      <strong>VERSIÓN 3.0</strong>
+      <p class="info">Interfaz Premium</p>
+    </div>
+
+    <div class="stat">
+      DISPOSITIVO
+      <strong>iPhone</strong>
+      <p class="info">Navegador móvil</p>
+    </div>
+
+    <div class="stat">
+      ESTADO IPA
+      <strong id="estadoInicio">Esperando archivo</strong>
+      <p class="info">Importa para comenzar</p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <h2>🚀 CENTRO DE OPERACIONES</h2>
+    <p class="info">Selecciona una herramienta en el menú Premium superior.</p>
+    <button class="action" onclick="ir('importar')">✚ IMPORTAR APLICACIÓN</button>
+    <button class="action" onclick="ir('analizador')">⌕ ABRIR ANALIZADOR</button>
+  </div>
+
+  <div class="panel">
+    <h2>♛ STALIN PREMIUM</h2>
+    <p class="info">Panel de gestión de aplicaciones iOS.</p>
+    <div class="status">DISEÑO PREMIUM ACTIVADO</div>
+  </div>
+</section>
+
+<section class="page" id="importar">
+  <div class="panel">
+    <h2>✚ IMPORTAR IPA</h2>
+    <p class="info">Selecciona un archivo IPA desde Archivos en tu iPhone.</p>
+    <input type="file" id="ipaFile" accept=".ipa,application/octet-stream">
+    <button class="action" onclick="importar()">IMPORTAR ARCHIVO</button>
+    <div id="importResult" class="result">Esperando archivo IPA...</div>
+  </div>
+</section>
+
+<section class="page" id="analizador">
+  <div class="panel">
+    <h2>⌕ ANALIZADOR IPA</h2>
+    <p class="info">Consulta la información básica del archivo seleccionado.</p>
+    <div id="analysisResult" class="result">No hay ningún archivo seleccionado.</div>
+    <button class="action" onclick="analizar()">ANALIZAR ARCHIVO</button>
+  </div>
+</section>
+
+<section class="page" id="certificados">
+  <div class="panel">
+    <h2>◆ CENTRO DE CERTIFICADOS</h2>
+    <p class="info">Selecciona tus archivos de certificado y perfil. La selección no los instala ni verifica su validez.</p>
+
+    <h3>Certificado P12</h3>
+    <input type="file" id="p12File" accept=".p12,.pfx">
+
+    <h3>Perfil MobileProvision</h3>
+    <input type="file" id="provisionFile" accept=".mobileprovision">
+
+    <button class="action" onclick="certificados()">COMPROBAR ARCHIVOS</button>
+    <div id="certResult" class="result">Esperando certificados...</div>
+  </div>
+</section>
+
+<section class="page" id="signer">
+  <div class="panel">
+    <h2>✎ IPA SIGNER</h2>
+    <div class="status">MÓDULO EN PREPARACIÓN</div>
+    <p class="info">Aquí conectaremos un motor de firma compatible con certificados y perfiles válidos.</p>
+    <div class="result">
+      <strong>Estado:</strong> Motor de firma no conectado.<br>
+      <strong>Archivo:</strong> <span id="signFile">Ninguno</span><br>
+      <strong>Firma:</strong> Pendiente de configurar.
+    </div>
+    <p class="info">Todavía no se está firmando ninguna aplicación.</p>
+  </div>
+</section>
+
+<section class="page" id="historial">
+  <div class="panel">
+    <h2>◷ HISTORIAL</h2>
+    <div id="historyList" class="result">Todavía no hay registros.</div>
+    <button class="action gold" onclick="borrarHistorial()">BORRAR HISTORIAL</button>
+  </div>
+</section>
+
+<section class="page" id="admin">
+  <div class="panel">
+    <h2>⚙ ADMINISTRACIÓN</h2>
+    <div class="result">
+      STALIN IPA STUDIO<br>
+      Versión: 3.0<br>
+      Plataforma: Web<br>
+      Estado: Interfaz activa
+    </div>
+    <h3>Configuración visual</h3>
+    <button class="action" onclick="cambiarBrillo()">CAMBIAR COLOR DE LUZ</button>
+    <button class="action" onclick="ir('inicio')">VOLVER AL INICIO</button>
+    <p class="info">Panel visual local. Aún no dispone de autenticación administrativa.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  ♛ STALIN IPA STUDIO V3.0<br>
+  SEGURIDAD • TECNOLOGÍA • PREMIUM 💚
+</footer>
+
+<script>
+let archivoIPA = null;
+let brillo = true;
+
+function mostrar(id,boton) {
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.remove('active');
+  });
+
+  if(boton) {
+    boton.classList.add('active');
+    boton.scrollIntoView({
+      behavior:'smooth',
+      block:'nearest',
+      inline:'center'
+    });
+  }
+
+  if(id==='historial') cargarHistorial();
+}
+
+function ir(id) {
+  const boton=[...document.querySelectorAll('nav button')]
+    .find(b=>b.getAttribute('onclick')?.includes("'" + id + "'"));
+  mostrar(id,boton);
+}
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function guardarHistorial(texto) {
+  let lista=JSON.parse(localStorage.getItem('stalinHistory')||'[]');
+  lista.unshift(new Date().toLocaleString()+' — '+texto);
+  localStorage.setItem('stalinHistory',JSON.stringify(lista.slice(0,30)));
+}
+
+function importar() {
+  const input=document.getElementById('ipaFile');
+  const salida=document.getElementById('importResult');
+
+  if(!input.files.length) {
+    salida.textContent='Selecciona primero un archivo IPA.';
+    return;
+  }
+
+  const archivo=input.files[0];
+
+  if(!archivo.name.toLowerCase().endsWith('.ipa')) {
+    salida.textContent='El archivo debe tener extensión .ipa.';
+    return;
+  }
+
+  archivoIPA=archivo;
+
+  salida.innerHTML=
+    '<strong>ARCHIVO SELECCIONADO</strong><br>'+
+    'Nombre: '+escapar(archivo.name)+'<br>'+
+    'Tamaño: '+(archivo.size/1048576).toFixed(2)+' MB<br>'+
+    'Estado: Disponible en esta sesión.';
+
+  document.getElementById('estadoInicio').textContent=archivo.name;
+  document.getElementById('signFile').textContent=archivo.name;
+
+  guardarHistorial('IPA seleccionado: '+archivo.name);
+}
+
+function analizar() {
+  const salida=document.getElementById('analysisResult');
+
+  if(!archivoIPA) {
+    salida.textContent='Primero importa un archivo IPA.';
+    return;
+  }
+
+  salida.innerHTML=
+    '<strong>INFORMACIÓN BÁSICA</strong><br>'+
+    'Archivo: '+escapar(archivoIPA.name)+'<br>'+
+    'Tamaño: '+(archivoIPA.size/1048576).toFixed(2)+' MB<br>'+
+    'Tipo: '+escapar(archivoIPA.type||'No especificado')+'<br>'+
+    'Resultado: Archivo seleccionado correctamente.<br><br>'+
+    'El análisis interno del paquete requiere conectar el motor Python.';
+
+  guardarHistorial('Consulta básica: '+archivoIPA.name);
+}
+
+function certificados() {
+  const p12=document.getElementById('p12File').files[0];
+  const perfil=document.getElementById('provisionFile').files[0];
+
+  document.getElementById('certResult').innerHTML=
+    '<strong>ARCHIVOS SELECCIONADOS</strong><br>'+
+    'P12: '+(p12?escapar(p12.name):'No seleccionado')+'<br>'+
+    'Perfil: '+(perfil?escapar(perfil.name):'No seleccionado')+
+    '<br><br>Selección local completada. No se ha verificado su validez.';
+}
+
+function cargarHistorial() {
+  const lista=JSON.parse(localStorage.getItem('stalinHistory')||'[]');
+
+  document.getElementById('historyList').innerHTML=
+    lista.length
+    ?lista.map(x=>'<div class="item">'+escapar(x)+'</div>').join('')
+    :'Todavía no hay registros.';
+}
+
+function borrarHistorial() {
+  if(confirm('¿Quieres borrar el historial de este navegador?')) {
+    localStorage.removeItem('stalinHistory');
+    cargarHistorial();
+  }
+}
+
+function cambiarBrillo() {
+  brillo=!brillo;
+  document.documentElement.style.setProperty(
+    '--green',brillo?'#00ff70':'#00cfff'
+  );
+  document.documentElement.style.setProperty(
+    '--green2',brillo?'#00bd55':'#008bb5'
+  );
+}
+</script>
+
+</body>
+</html>
